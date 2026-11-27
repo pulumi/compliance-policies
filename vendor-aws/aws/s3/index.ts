@@ -13,3 +13,4 @@
 // limitations under the License.
 
 export * as Bucket from "./Bucket";
+export * as BucketV2 from "./BucketV2";

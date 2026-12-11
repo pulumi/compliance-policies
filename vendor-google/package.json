@@ -5,7 +5,8 @@
     "homepage": "https://www.pulumi.com",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/pulumi/compliance-policies.git"
+        "url": "git+https://github.com/pulumi/compliance-policies.git",
+        "directory": "vendor-google"
     },
     "keywords": [
         "pulumi",

@@ -1,5 +1,6 @@
 permissions:
-  id-token: write
+  contents: write # `gh release create` in `make publish`
+  id-token: write # npm trusted publishing
 name: Release Kubernetes Policies package
 
 on:
@@ -9,26 +10,19 @@ on:
 
 env:
   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-  ESC_ACTION_OIDC_AUTH: true
-  ESC_ACTION_OIDC_ORGANIZATION: pulumi
-  ESC_ACTION_OIDC_REQUESTED_TOKEN_TYPE: urn:pulumi:token-type:access_token:organization
-  ESC_ACTION_ENVIRONMENT: imports/github-secrets
-  ESC_ACTION_EXPORT_ENVIRONMENT_VARIABLES: NODE_AUTH_TOKEN=NPM_TOKEN,NPM_TOKEN=NPM_TOKEN
 
 jobs:
   kubernetes-policies:
     runs-on: ubuntu-latest
     steps:
-      - name: Fetch secrets from ESC
-        id: esc-secrets
-        uses: pulumi/esc-action@v1
       - uses: actions/checkout@v4
 
+      # No registry-url: it makes setup-node write an .npmrc and export a placeholder
+      # NODE_AUTH_TOKEN; trusted publishing wants no token. npm defaults to npmjs.org.
+      # Node 24 bundles npm >= 11.5.1, which trusted publishing requires.
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-          registry-url: https://registry.npmjs.org
-          always-auth: true
+          node-version: 24
 
       - name: Build Kubernetes Policies
         run: |
